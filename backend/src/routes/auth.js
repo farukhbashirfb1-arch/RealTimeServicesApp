@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { register, login, me, updateProfile, listUsers, deleteUser, forgotPassword, resetPassword } from '../controllers/authController.js';
+import { auth, requireRole } from '../middleware/auth.js';
+const r = Router();
+r.post('/register', register);
+r.post('/login', login);
+r.post('/forgot-password', forgotPassword);
+r.post('/reset-password', resetPassword);
+r.get('/me', auth, me);
+r.put('/profile', auth, updateProfile);
+r.get('/users', auth, requireRole('admin'), listUsers);
+r.delete('/users/:id', auth, requireRole('admin'), deleteUser);
+export default r;

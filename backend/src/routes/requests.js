@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { auth, requireRole } from '../middleware/auth.js';
+import { createRequest, listRequests, getRequest, selectBid, updateStatus } from '../controllers/requestController.js';
+const r = Router();
+r.use(auth);
+r.get('/', listRequests);
+r.post('/', requireRole('seeker'), createRequest);
+r.get('/:id', getRequest);
+r.post('/:id/select', requireRole('seeker'), selectBid);
+r.patch('/:id/status', updateStatus);
+export default r;

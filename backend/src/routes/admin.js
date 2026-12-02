@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { auth, requireRole } from '../middleware/auth.js';
+import { stats, allRequests, allBids, allReviews } from '../controllers/adminController.js';
+const r = Router();
+r.use(auth, requireRole('admin'));
+r.get('/stats', stats);
+r.get('/requests', allRequests);
+r.get('/bids', allBids);
+r.get('/reviews', allReviews);
+export default r;
